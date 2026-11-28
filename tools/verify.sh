@@ -280,6 +280,28 @@ fi
 rm -f "$pipe_raw" "$pipe_many" "$pipe_cues"
 
 # ---------------------------------------------------------------------------
+# Resolume renders one frame several times at the same instant: the preview,
+# the output, a thumbnail. The rattle, the envelope and the puller are state,
+# so three seconds of music with the rack sweeping, rendered once or three
+# times per frame, must trace exactly the same and end on the same picture.
+# Before 0.1.6 the repeats were clamped up to 1/240 s each and ran it fast.
+# ---------------------------------------------------------------------------
+step "repeat: a frame rendered again at the same instant changes nothing"
+rep1="${TMPDIR:-/tmp}/gaffer-repeat1"; rep3="${TMPDIR:-/tmp}/gaffer-repeat3"
+"$BUILD/gftest" --frames 180 --audio --bpm 120 --set Drive=0.8 --set Rack=2 --trace --repeat 1 \
+	--out "$rep1.png" | grep -v '^wrote' > "$rep1.txt"
+"$BUILD/gftest" --frames 180 --audio --bpm 120 --set Drive=0.8 --set Rack=2 --trace --repeat 3 \
+	--out "$rep3.png" | grep -v '^wrote' > "$rep3.txt"
+if [ -s "$rep1.txt" ] && cmp -s "$rep1.txt" "$rep3.txt" && cmp -s "$rep1.png" "$rep3.png"; then
+	echo "   180 frames, once and three times each: same trace, same picture"
+else
+	printf '\033[31mFAILED: a repeat render moved the rig or the puller\033[0m\n'
+	diff "$rep1.txt" "$rep3.txt" | head -4
+	failures=$((failures + 1))
+fi
+rm -f "$rep1.txt" "$rep3.txt" "$rep1.png" "$rep3.png"
+
+# ---------------------------------------------------------------------------
 # A dead control is invisible to the compiler.
 # ---------------------------------------------------------------------------
 step "sweep: no control silently dead"
@@ -289,6 +311,32 @@ else
 	printf '\033[31mFAILED: dead controls, see %sgaffer-sweep.txt\033[0m\n' "${TMPDIR:-/tmp}/"
 	tail -4 "${TMPDIR:-/tmp}/gaffer-sweep.txt"
 	failures=$((failures + 1))
+fi
+
+# ---------------------------------------------------------------------------
+# Resolume's own preset menu.
+#
+# presets/arena.json is generated from source/Presets.h, and the XML CMake
+# compiles in is built from it by stoatworks-backend/resolume-presets. Both
+# must be current. The kit lives outside this repo, so a machine without the
+# backend checkout skips that half.
+# ---------------------------------------------------------------------------
+step "Arena presets"
+if python3 tools/arena_presets_table.py --check; then
+	:
+else
+	failures=$((failures + 1))
+fi
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [ -f "$KIT" ]; then
+	if python3 "$KIT" build . --check; then
+		echo "   presets/arena/**.xml agrees with presets/arena.json"
+	else
+		printf '\033[31mFAILED: presets/arena/**.xml is stale: run %s build .\033[0m\n' "$KIT"
+		failures=$((failures + 1))
+	fi
+else
+	printf '   \033[33mskip\033[0m  the XML: no preset kit at %s (set ARENA_PRESETS_KIT)\n' "$KIT"
 fi
 
 # ---------------------------------------------------------------------------

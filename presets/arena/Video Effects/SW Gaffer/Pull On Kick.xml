@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Pull On Kick" uniqueId="GF01" className="SW Gaffer">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW Gaffer" type="DryWetEffect" uniqueTypeId="GF01" uniqueId="9114659799641" baseType="DryWetEffect">
+    <Params name="Params">
+    </Params>
+    <RenderPass name="SW Gaffer" type="FFGLEffect" uniqueTypeId="GF01" uniqueId="4638425684206" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamRange name="Focus" T="DOUBLE" default="0.550000011920929" value="0.9">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Aperture" T="DOUBLE" default="0.3499999940395355" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Focal Length" T="DOUBLE" default="0.44999998807907104" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Blades" T="FLOAT" default="2" value="2" storeChoices="0"/>
+        <ParamRange name="Highlight" T="DOUBLE" default="0.30000001192092896" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Breathing" T="DOUBLE" default="0.3499999940395355" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Rack" T="FLOAT" default="0" value="2" storeChoices="0"/>
+        <ParamRange name="Mark B" T="DOUBLE" default="0" value="0.1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Speed" T="DOUBLE" default="0.5" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Rate" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Sync" T="FLOAT" default="4" value="0" storeChoices="0"/>
+        <ParamRange name="Ease" T="DOUBLE" default="1" value="1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Drive" T="DOUBLE" default="0" value="0.6">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Band" T="FLOAT" default="1" value="1" storeChoices="0"/>
+        <ParamRange name="Threshold" T="DOUBLE" default="0.15000000596046448" value="0.18">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Release" T="DOUBLE" default="0.3499999940395355" value="0.3">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Shake" T="DOUBLE" default="0.44999998807907104" value="0.35">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Roll" T="DOUBLE" default="0.30000001192092896" value="0.25">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Resonance" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Damping" T="DOUBLE" default="0.44999998807907104" value="0.4">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Defocus" T="DOUBLE" default="0.44999998807907104" value="0.35">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="9" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="GF01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

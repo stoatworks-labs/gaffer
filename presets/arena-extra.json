@@ -1,0 +1,78 @@
+{
+  "both": [
+    {
+      "name": "Hi-Hat Shimmer",
+      "params": {
+        "Focus": 0.55,
+        "Aperture": 0.3,
+        "Focal Length": 0.4,
+        "Blades": "6",
+        "Highlight": 0.35,
+        "Breathing": 0.3,
+        "Drive": 0.5,
+        "Band": "High",
+        "Threshold": 0.1,
+        "Release": 0.15,
+        "Shake": 0.15,
+        "Roll": 0.1,
+        "Resonance": 0.7,
+        "Damping": 0.2,
+        "Defocus": 0.35
+      }
+    },
+    {
+      "name": "Snare Pull",
+      "params": {
+        "Focus": 0.9,
+        "Aperture": 0.5,
+        "Focal Length": 0.5,
+        "Blades": "6",
+        "Highlight": 0.4,
+        "Breathing": 0.5,
+        "Rack": "Pull",
+        "Mark B": 0.1,
+        "Speed": 0.4,
+        "Sync": "Manual",
+        "Drive": 0.65,
+        "Band": "Mid",
+        "Threshold": 0.2,
+        "Release": 0.25,
+        "Shake": 0.25,
+        "Roll": 0.2,
+        "Resonance": 0.5,
+        "Damping": 0.45,
+        "Defocus": 0.3
+      }
+    },
+    {
+      "name": "Slow Sweep",
+      "params": {
+        "Focus": 0.8,
+        "Aperture": 0.45,
+        "Focal Length": 0.5,
+        "Blades": "Round",
+        "Highlight": 0.4,
+        "Breathing": 0.5,
+        "Rack": "Sweep",
+        "Mark B": 0.2,
+        "Speed": 0.5,
+        "Sync": "4 Bars",
+        "Ease": 1.0
+      }
+    },
+    {
+      "name": "Nine Blade Bokeh",
+      "params": {
+        "Focus": 0.3,
+        "Aperture": 0.8,
+        "Focal Length": 0.6,
+        "Blades": "9",
+        "Highlight": 0.9,
+        "Breathing": 0.0,
+        "Shake": 0.0,
+        "Roll": 0.0,
+        "Defocus": 0.0
+      }
+    }
+  ]
+}

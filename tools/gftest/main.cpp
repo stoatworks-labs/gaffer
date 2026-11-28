@@ -1654,6 +1654,8 @@ void usage()
 		"    --block N          the impulse's size in texture pixels (default 20)\n"
 		"    --impulse          render the impulse picture rather than the card\n"
 		"    --frames N         advance the clock over N frames at 60 fps (default 1)\n"
+		"    --repeat N         render each of those frames N times at the same instant,\n"
+		"                       as Resolume does with the preview open: must change nothing\n"
 		"    --audio            inject a synthetic kick-and-hat spectrum\n"
 		"    --bpm B            the transport tempo to report (default 120)\n"
 		"    --trace            print the focus and camera state of every frame\n"
@@ -1685,6 +1687,7 @@ int main( int argc, char** argv )
 	bool render     = false;
 	bool impulse    = false;
 	int frames      = 1;
+	int repeats = 1;
 	bool audio      = false;
 	double bpm      = 120.0;
 	bool trace      = false;
@@ -1747,6 +1750,8 @@ int main( int argc, char** argv )
 			nullTest = true;
 		else if( arg == "--frames" )
 			frames = std::max( 1, std::atoi( next().c_str() ) );
+		else if( arg == "--repeat" )
+			repeats = std::max( 1, std::atoi( next().c_str() ) );
 		else if( arg == "--trace" )
 			trace = true;
 		else if( arg == "--audio" )
@@ -1913,10 +1918,16 @@ int main( int argc, char** argv )
 			if( audio )
 				injectSpectrum( plugin, t );
 
-			if( !runPass( plugin, rig.source, rig.fbo, width, height ) )
+			//Resolume renders one frame to the preview, the output and a
+			//thumbnail at the same instant; --repeat does the same. It must
+			//change nothing.
+			for( int pass = 0; pass < repeats; ++pass )
 			{
-				std::fprintf( stderr, "gftest: ProcessOpenGL failed\n" );
-				return shutdown( 1 );
+				if( !runPass( plugin, rig.source, rig.fbo, width, height ) )
+				{
+					std::fprintf( stderr, "gftest: ProcessOpenGL failed\n" );
+					return shutdown( 1 );
+				}
 			}
 
 			if( trace )

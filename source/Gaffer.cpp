@@ -1,6 +1,7 @@
 #include "Gaffer.h"
 
 #include "Controls.h"
+#include "ArenaPresets.h"
 #include "Diag.h"
 #include "Lens.h"
 #include "Shaders.h"
@@ -275,6 +276,12 @@ Gaffer::Gaffer()
 	FFGLLog::LogToHost( "Created gaffer effect" );
 
 	diag::init();
+
+	// Resolume's own preset menu. Here and not in InitGL: the SDK builds a
+	// prototype instance when the plugin loads, before Arena lists its presets,
+	// so they are there on the first launch. Writes nothing outside Arena or
+	// Avenue.
+	stoatworks::arena_presets::installBundled( &diag::info );
 }
 
 void Gaffer::SetClockScaleForTest( double scale )
@@ -353,6 +360,15 @@ void Gaffer::advance()
 	++frames;
 
 	clock.Update( hostTime, hostTimeSeen );
+
+	//The same instant rendered again -- to the preview, the output or a
+	//thumbnail. The picture is the one already worked out, so the shader is
+	//told exactly what it was told last time; stepping the rattle, the
+	//envelope and the puller again would run them at double speed for as long
+	//as the preview monitor is open. A press waiting in manualPull keeps until
+	//the next real frame.
+	if( clock.Repeated() )
+		return;
 
 	const double now = clock.Now();
 	const double dt  = clock.FrameSeconds();

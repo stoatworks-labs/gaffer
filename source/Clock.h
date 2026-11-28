@@ -54,6 +54,13 @@ public:
 	/// The frame just entered, in seconds, already clamped.
 	double FrameSeconds() const { return frameSeconds; }
 
+	/// True when this call is the same instant rendered again. Resolume renders
+	/// one frame to the preview, the output and a thumbnail; a second call with
+	/// a clock that has not moved is that, and owes no simulation step. Before
+	/// this the clamp below turned it into 1/240 s, so the rattle, the envelope
+	/// and the rack ran fast whenever the preview monitor was open.
+	bool Repeated() const { return repeated; }
+
 	/// 1.0 for a seconds host, 0.001 for a milliseconds host, 0.0 undecided.
 	double ClockScale() const { return clockScale; }
 
@@ -70,11 +77,15 @@ public:
 	static constexpr int kVotesNeeded = 4;
 
 private:
-	/// Shorter than this is a duplicate call or a clock that has not moved;
-	/// longer is a stall, a scrub or a dropped frame. Both are clamped rather
-	/// than believed.
+	/// A frame shorter than kMinFrame is clamped up to it; one longer than
+	/// kMaxFrame (a stall, a scrub or a dropped frame) is clamped down. A
+	/// clock that has not moved at all is neither: see Repeated().
 	static constexpr double kMinFrame = 1.0 / 240.0;
 	static constexpr double kMaxFrame = 1.0 / 24.0;
+
+	/// Closer together than this is the same instant: two calls half a
+	/// millisecond apart are not two frames of anything a host would show.
+	static constexpr double kRepeat = 0.0005;
 
 	std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
 
@@ -87,6 +98,7 @@ private:
 	double now          = 0.0;
 	double lastNow      = -1.0;
 	double frameSeconds = 1.0 / 60.0;
+	bool repeated       = false;
 };
 
 } // namespace gaffer

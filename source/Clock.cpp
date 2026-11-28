@@ -9,6 +9,7 @@ void Clock::Reset()
 {
 	lastNow      = -1.0;
 	frameSeconds = 1.0 / 60.0;
+	repeated     = false;
 }
 
 void Clock::Update( double hostTime, bool hostTimeSeen )
@@ -56,6 +57,8 @@ void Clock::Update( double hostTime, bool hostTimeSeen )
 	}
 
 	lastWallTime = wallNow;
+
+	repeated = lastNow >= 0.0 && normalised >= lastNow && normalised - lastNow < kRepeat;
 
 	if( lastNow >= 0.0 )
 	{
