@@ -4,9 +4,9 @@
 > (Anthropic), directed and reviewed by a human author. The lens is checked numerically by an
 > offline harness that drives the real plugin code without a host: the discs that come out are
 > measured against an independent C++ implementation of the circle of confusion, and both nulls
-> are exact to the byte. It's **never been loaded into Resolume**, the only OpenFX host it's
-> rendered in is Resolve's Fusion page, no audio has ever reached it, and no Windows build has
-> been run. Check it in your own rig before you trust it in a show. The details are under
+> are exact to the byte. In Resolume it's only been driven through Arena's REST API, never
+> watched in a show; the only OpenFX host it's rendered in is Resolve's Fusion page, and no
+> audio has ever reached it. Check it in your own rig before you trust it in a show. The details are under
 > [Status](#status).
 
 A simulated lens on a depth map, with the music holding the camera. It's an
@@ -179,6 +179,10 @@ a rate at all.
 | **Damping** | How quickly it settles. At the bottom, one hit rings for whole bars. |
 | **Defocus** | How far a hit knocks the focal plane. The lens elements are part of the rig too. |
 
+From v0.1.6 a repeated frame changes nothing. Resolume renders the same frame again for the
+preview, the output and a thumbnail, and each of those used to advance the shake, the rack and
+the audio envelope, so the rig ran faster while a panel was open.
+
 ### Output
 
 | Control | What it does |
@@ -196,6 +200,19 @@ only about the iris (**Bokeh Balls**).
 
 Presets leave the Depth group alone on purpose. Whether a clip carries a usable depth map,
 in which channel and which way up, is a fact about the footage, not a look.
+
+**Resolume's own preset menu** (the dropdown at the top of the effect's panel) has fourteen
+from v0.1.6: the ten above, which also set the Preset control so the two agree, plus four the
+control doesn't have. **Hi-Hat Shimmer** is a light, fast shake driven by the high band;
+**Snare Pull** is a focus pull fired by the mid band (the snare) instead of the kick; **Slow
+Sweep** is a slow focus sweep across four bars, round aperture; **Nine Blade Bokeh** is wide
+open, nine blades, highlights up, no movement. There's nothing to install: the first time
+Arena or Avenue loads gaffer, it writes them into `Documents/Resolume Arena/Presets/Video
+Effects/SW Gaffer/` before Resolume reads that folder. They leave the Depth group (Depth,
+Depth Gain, Falloff, Smooth), Rotation, Edges, Quality, the Audio routing and Arena's Opacity
+alone. gaffer only replaces a preset it wrote and you haven't changed: edit one and yours
+stays, delete one and it stays gone. Delete the folder to get them all back, or set
+`STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
 
 ## Two things worth knowing
 
@@ -230,12 +247,18 @@ Checked offline:
 | Rig rings at the declared frequency | 8.0 Hz measured against 8.0 declared |
 | Drive at zero | exactly still, onsets still detected |
 | Every preset × three host behaviours | all survive |
+| 180 frames rendered once against three times each | same trace, same picture |
+| Resolume's preset menu matches the Preset control | `tools/arena_presets_table.py --check`, and the preset kit's `build . --check` on the compiled-in XML |
 | Dead controls | none of 30 |
 | OpenFX under `ofxprobe` | loads, renders, both nulls exact, every preset byte-identical to its hand-set equivalent |
+| Resolume Arena 7.29, macOS, through its REST API | loads, renders on a test picture, all 14 presets in Resolume's menu listed, recalled exactly and rendered |
+| Resolume Arena 7.27.1, a Windows virtual machine with no graphics card (Mesa's software renderer), through its REST API, on the CI build | loads, all 37 controls listed as they should be, renders, every control one still can show changes the picture, Arena stays up, all 14 presets listed and recalled exactly |
 
 What that **doesn't** cover:
 
-- **It's never been loaded into Resolume.** Not once.
+- **Resolume has only driven it through its REST API.** It loads, renders and recalls its
+  presets in Arena, but nobody has watched it in Arena's own window, on a real depth pass, or
+  in a show.
 - **In Resolve it's only been a Fusion tool.** v0.1.5 fixes the OpenFX build there (the
   earlier builds failed every render on the Fusion page), and the fix has rendered in a
   Fusion render job in Resolve Studio 21.1. The Edit and Color pages, Nuke, Natron and

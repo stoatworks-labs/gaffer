@@ -580,9 +580,14 @@ Three things worth running there, all of which pass today:
 
 ## 6. What has never been checked
 
-- **It has never been loaded into Resolume.** Not once. Everything here is the
-  offline harness and `ofxprobe`. `cmake --install` puts the bundle where Arena
-  looks.
+- **Resolume has only driven it through its REST API** (2026-11-28, v0.1.6):
+  Arena 7.29 on macOS loads it, renders it on a test picture, and lists, recalls
+  and renders all 14 presets in its own menu. On Windows (2026-11-29), Arena 7.27.1 in a virtual
+  machine with no graphics card loads the CI build, lists all 37 controls, renders
+  it, and lists and recalls all 14 presets exactly; Sync and Ease (which time a
+  rack) and the three audio controls can't show on the one still it samples. Nobody has watched
+  it in Arena's window, on a real depth pass, or in a show. `cmake --install`
+  puts the bundle where Arena looks.
 - **In Resolve it has only been a Fusion tool** (2026-10-04, the v0.1.5
   frame-rate fix, rendered in a Fusion render job). The Edit and Color pages and
   every other OpenFX host are untried; real texture sizes, tiling behaviour and

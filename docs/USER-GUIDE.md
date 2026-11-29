@@ -217,6 +217,38 @@ it's worth reporting.
 
 ---
 
+## Presets
+
+**Preset** holds ten, listed in `README.md`: three rigs, five racks, **Pull On
+Kick**, which ties the two together, and **Bokeh Balls**, which is only about
+the iris. They leave the Depth group alone on purpose: whether a clip carries a
+usable depth map, in which channel and which way up, is a fact about the
+footage, not a look.
+
+### Presets in Resolume's own menu
+
+From v0.1.6 Resolume's own preset menu, the dropdown at the top of the effect's
+panel, has fourteen: the ten factory presets, which also set the Preset control
+so the two agree, plus four the control doesn't have.
+
+- **Hi-Hat Shimmer**: a light, fast shake driven by the high band.
+- **Snare Pull**: a focus pull fired by the mid band (the snare) instead of the
+  kick.
+- **Slow Sweep**: a slow focus sweep across four bars, round aperture.
+- **Nine Blade Bokeh**: wide open, nine blades, highlights up, no movement.
+
+There's nothing to install. The first time Arena or Avenue loads gaffer, it
+writes them into `Documents/Resolume Arena/Presets/Video Effects/SW Gaffer/`
+before Resolume reads that folder, so they're there on the first launch. They
+leave the Depth group (**Depth**, **Depth Gain**, **Falloff**, **Smooth**),
+**Rotation**, **Edges**, **Quality**, the **Audio** routing and Arena's own
+Opacity alone. gaffer only replaces a preset it wrote and you haven't changed:
+edit one and yours stays, delete one and it stays gone. Delete the whole folder
+to get them all back. Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing
+anything.
+
+---
+
 ## Troubleshooting
 
 **Nothing happens at all.** Aperture is at zero, or the depth field is flat and
@@ -245,6 +277,12 @@ in?
 
 **The rack never reaches the second mark.** Speed is longer than the gap between
 cues. Either shorten Speed or use a slower Sync division.
+
+**The rig runs faster while a panel is open.** From v0.1.6 it shouldn't.
+Resolume renders the same frame again for the preview, the output and a
+thumbnail, and each of those used to advance the shake, the rack and the audio
+envelope. A repeated frame now changes nothing. If you still see it, it's a bug
+worth reporting, with the host and version.
 
 **Presets snap back to Custom.** That shouldn't happen, so it's a bug worth
 reporting, with the host and version. The preset system here is built to survive
