@@ -20,7 +20,7 @@ namespace stoatworks::about
     inline constexpr auto guide = "https://stoatworks-labs.com/software/gaffer/guide/";
     inline constexpr auto page = "https://stoatworks-labs.com/software/gaffer/";
     inline constexpr auto repo = "https://github.com/stoatworks-labs/gaffer";
-    inline constexpr auto versionFallback = "v0.1.6";
+    inline constexpr auto versionFallback = "v0.1.7";
 
     inline constexpr auto org = "Stoatworks Labs";
     inline constexpr auto home = "https://stoatworks-labs.com";
