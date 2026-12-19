@@ -29,14 +29,14 @@ The [project page](https://stoatworks-labs.com/software/gaffer/) has the downloa
 
 ## Download
 
-**[v0.1.6](https://github.com/stoatworks-labs/gaffer/releases/tag/v0.1.6)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v0.1.7](https://github.com/stoatworks-labs/gaffer/releases/tag/v0.1.7)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`gaffer-0.1.6-macos-universal.dmg`](https://github.com/stoatworks-labs/gaffer/releases/download/v0.1.6/gaffer-0.1.6-macos-universal.dmg) | 275 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`gaffer-0.1.7-macos-universal.dmg`](https://github.com/stoatworks-labs/gaffer/releases/download/v0.1.7/gaffer-0.1.7-macos-universal.dmg) | 275 KB |
 | Universal (Apple Silicon + Intel) · .zip archive | [`gaffer-macos-universal.zip`](https://github.com/stoatworks-labs/gaffer/releases/latest/download/gaffer-macos-universal.zip) | 228 KB |
 | Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`gaffer-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/gaffer/releases/latest/download/gaffer-ofx-macos-universal.zip) | 261 KB |
 
@@ -47,7 +47,7 @@ The [project page](https://stoatworks-labs.com/software/gaffer/) has the downloa
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`gaffer-0.1.6-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/gaffer/releases/download/v0.1.6/gaffer-0.1.6-windows-x86_64-setup.exe) | 270 KB |
+| x64 · .exe installer | [`gaffer-0.1.7-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/gaffer/releases/download/v0.1.7/gaffer-0.1.7-windows-x86_64-setup.exe) | 270 KB |
 | x64 · .zip archive | [`gaffer-windows-x86_64.zip`](https://github.com/stoatworks-labs/gaffer/releases/latest/download/gaffer-windows-x86_64.zip) | 145 KB |
 | x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`gaffer-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/gaffer/releases/latest/download/gaffer-ofx-windows-x86_64.zip) | 80 KB |
 
